@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR & Barcode Scanner & Generator</title>
+    <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="script.js">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-qrcode"></i> Sohel QR & Barcode Manager</h1>
+            <p class="subtitle">Scan, Generate, and Manage QR/Barcodes</p>
+        </header>
+
+        <div class="app-container">
+            <!-- Scanner Section -->
+            <div class="scanner-section card">
+                <h2><i class="fas fa-camera"></i> Scan QR/Barcode</h2>
+                <div class="scanner-container">
+                    <div class="video-container">
+                        <video id="scanner-video" width="100%" playsinline></video>
+                        <canvas id="scanner-canvas" class="hidden"></canvas>
+                        <div class="scanner-overlay">
+                            <div class="scan-region"></div>
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                    <div class="scanner-controls">
+                        <button id="start-scan" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start Scanner
+                        </button>
+                        <button id="stop-scan" class="btn btn-secondary" disabled>
+                            <i class="fas fa-stop"></i> Stop Scanner
+                        </button>
+                        <button id="upload-image" class="btn btn-info">
+                            <i class="fas fa-upload"></i> Upload Image
+                        </button>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+                    <div class="scan-result">
+                        <h3>Scan Result:</h3>
+                        <div id="scan-output" class="output-box">Waiting for scan...</div>
+                        <button id="save-scan" class="btn btn-success" disabled>
+                            <i class="fas fa-save"></i> Save to Database
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generator Section -->
+            <div class="generator-section card">
+                <h2><i class="fas fa-barcode"></i> Generate QR Code</h2>
+                <div class="generator-container">
+                    <div class="input-group">
+                        <label for="qr-text">
+                            <i class="fas fa-pen"></i> Enter Text/URL:
+                        </label>
+                        <textarea id="qr-text" placeholder="Enter text, URL, or any data to generate QR code..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="qr-size">
+                            <i class="fas fa-expand"></i> QR Code Size:
+                        </label>
+                        <select id="qr-size">
+                            <option value="128">128x128</option>
+                            <option value="256" selected>256x256</option>
+                            <option value="400">400x400</option>
+                            <option value="512">512x512</option>
+                        </select>
+                    </div>
+                    <button id="generate-qr" class="btn btn-primary">
+                        <i class="fas fa-magic"></i> Generate QR Code
+                    </button>
+                    
+                    <div class="qr-result">
+                        <h3>Generated QR Code:</h3>
+                        <div id="qr-output" class="qr-output-box">
+                            <div class="placeholder">QR code will appear here</div>
+                        </div>
+                        <button id="download-qr" class="btn btn-success" disabled>
+                            <i class="fas fa-download"></i> Download QR Code
+                        </button>
+                        <button id="save-qr" class="btn btn-info" disabled>
+                            <i class="fas fa-database"></i> Save to Database
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database Section -->
+            <div class="database-section card">
+                <h2><i class="fas fa-database"></i> Stored Codes</h2>
+                <div class="database-controls">
+                    <button id="load-codes" class="btn btn-primary">
+                        <i class="fas fa-sync"></i> Load All Codes
+                    </button>
+                    <button id="clear-all" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                <div class="codes-list">
+                    <table id="codes-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Content</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="codes-table-body">
+                            <!-- Codes will be loaded here -->
+                        </tbody>
+                    </table>
+                    <div id="no-codes" class="no-data">
+                        <i class="fas fa-inbox"></i>
+                        <p>No codes stored yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
